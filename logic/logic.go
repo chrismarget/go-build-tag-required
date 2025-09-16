@@ -1,4 +1,4 @@
-package gbtr
+package logic
 
 import (
 	"go/build/constraint"

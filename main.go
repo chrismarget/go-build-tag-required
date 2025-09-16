@@ -6,16 +6,17 @@ import (
 	"os"
 	"strings"
 
-	"github.com/chrismarget/go-build-tag-required"
+	"github.com/chrismarget/go-build-tag-required/internal"
+	"github.com/chrismarget/go-build-tag-required/logic"
 )
 
 func main() {
-	cfg, err := gbtr.GetConfig()
+	cfg, err := internal.GetConfig()
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	filenamesToBuildConstraints, err := gbtr.GetFilesBuildConstraints(cfg.Files)
+	filenamesToBuildConstraints, err := internal.GetFilesBuildConstraints(cfg.Files)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -50,8 +51,8 @@ func main() {
 
 // tagIsRequired returns true when expr cannot be true without setting tag.
 func tagIsRequired(expr constraint.Expr, tag string) bool {
-	normalized := gbtr.Normalize(expr)
-	clauses := gbtr.DisjunctiveNormalize(normalized)
+	normalized := logic.Normalize(expr)
+	clauses := logic.DisjunctiveNormalize(normalized)
 	for _, clause := range clauses {
 		if !clauseHasPositiveTag(clause, tag) {
 			return false

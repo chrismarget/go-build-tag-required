@@ -1,4 +1,4 @@
-package gbtr
+package internal
 
 import (
 	"os"

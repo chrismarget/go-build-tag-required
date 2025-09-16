@@ -1,10 +1,10 @@
-package gbtr_test
+package logic_test
 
 import (
+	"github.com/chrismarget/go-build-tag-required/logic"
 	"go/build/constraint"
 	"testing"
 
-	gbtr "github.com/chrismarget/go-build-tag-required"
 	"github.com/stretchr/testify/require"
 )
 
@@ -48,7 +48,7 @@ func TestNormalize(t *testing.T) {
 			expr, err := constraint.Parse(tCase.expr)
 			require.NoError(t, err)
 
-			expr = gbtr.Normalize(expr)
+			expr = logic.Normalize(expr)
 
 			require.Equal(t, tCase.expected, expr.String())
 		})
@@ -79,7 +79,7 @@ func TestExtractDNF(t *testing.T) {
 			expr, err := constraint.Parse(tCase.expr)
 			require.NoError(t, err)
 
-			resultDNF := gbtr.DisjunctiveNormalize(expr)
+			resultDNF := logic.DisjunctiveNormalize(expr)
 
 			// construct the result as an Expr by AND-ing each inner layer, then OR-ing them together
 			var resultExpr constraint.Expr
