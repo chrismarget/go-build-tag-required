@@ -4,7 +4,7 @@ import (
 	"go/build/constraint"
 	"testing"
 
-	grbt "github.com/chrismarget/go-require-build-tags"
+	gbtr "github.com/chrismarget/go-build-tag-required"
 	"github.com/stretchr/testify/require"
 )
 
@@ -48,7 +48,7 @@ func TestNormalize(t *testing.T) {
 			expr, err := constraint.Parse(tCase.expr)
 			require.NoError(t, err)
 
-			expr = grbt.Normalize(expr)
+			expr = gbtr.Normalize(expr)
 
 			require.Equal(t, tCase.expected, expr.String())
 		})
@@ -79,7 +79,7 @@ func TestExtractDNF(t *testing.T) {
 			expr, err := constraint.Parse(tCase.expr)
 			require.NoError(t, err)
 
-			resultDNF := grbt.DisjunctiveNormalize(expr)
+			resultDNF := gbtr.DisjunctiveNormalize(expr)
 
 			// construct the result as an Expr by AND-ing each inner layer, then OR-ing them together
 			var resultExpr constraint.Expr
